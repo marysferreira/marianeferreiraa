@@ -216,7 +216,25 @@ footer{border-top:1px solid #1d1d20;padding:36px 0 110px;color:#8f8f95;font-size
 .js .reveal{transition-delay:var(--d,0s)}
 @media (prefers-reduced-motion:reduce){.orbit3d .ring,.chip{animation:none}.chip{opacity:1;transform:none}.orbit3d .links path{stroke-dashoffset:0}.progress{display:none}}
 @media (max-width:860px){.orbit3d{width:min(300px,78%);order:-1}.chip{font-size:12px;padding:7px 11px}}
-.facts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.facts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:14.5px}.facts b{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}@media(max-width:520px){.facts{grid-template-columns:1fr}}.form-ok{text-align:center;padding:30px 10px}.form-ok h3{font-size:24px;margin:0 0 10px}.form-ok p{color:var(--mut);margin:0}.form-ok .ok-more{margin-top:22px;color:#fff;font-weight:600}.ok-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.ok-links .btn{min-height:46px;padding:0 22px;font-size:15px}</style>
+.facts{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.facts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:14.5px}.facts b{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}@media(max-width:520px){.facts{grid-template-columns:1fr}}.form-ok{text-align:center;padding:30px 10px}.form-ok h3{font-size:24px;margin:0 0 10px}.form-ok p{color:var(--mut);margin:0}.form-ok .ok-more{margin-top:22px;color:#fff;font-weight:600}.ok-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}.ok-links .btn{min-height:46px;padding:0 22px;font-size:15px}
+/* v5: movimento contínuo no telemóvel (sem rato) */
+@keyframes sway{0%,100%{transform:rotateY(-12deg) rotateX(5deg)}50%{transform:rotateY(12deg) rotateX(-5deg)}}
+@keyframes glowpulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes dashflow{to{stroke-dashoffset:-24}}
+@keyframes floatm{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.orbit3d .glow{animation:glowpulse 3.2s ease-in-out infinite}
+.orbit3d.in .links path{stroke-dasharray:3 3;animation:dashflow 1.6s linear infinite;stroke:rgba(255,59,68,.7)}
+@media (hover:none){
+  .orbit3d{animation:sway 7s ease-in-out infinite;transform-style:flat}
+  .orbit3d .pic,.orbit3d .chip{z-index:2}.orbit3d .ring,.orbit3d .links{z-index:0}
+  .orbit3d .ring{border-width:1.5px;border-color:rgba(255,59,68,.55)}
+  .orbit3d .r2{border-color:rgba(216,171,79,.5)}
+  .orbit3d .r1{animation-duration:9s}.orbit3d .r2{animation-duration:12s}
+  .orbit3d.in .chip{animation:floatm 3.6s ease-in-out infinite}
+  .orbit3d.in .c2{animation-delay:-.9s}.orbit3d.in .c3{animation-delay:-1.8s}.orbit3d.in .c4{animation-delay:-2.7s}
+}
+@media (prefers-reduced-motion:reduce){.orbit3d,.orbit3d .glow,.orbit3d.in .links path,.orbit3d.in .chip{animation:none!important}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -469,7 +487,7 @@ footer{border-top:1px solid #1d1d20;padding:36px 0 110px;color:#8f8f95;font-size
     const onScroll=()=>{
       const h=document.documentElement; bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight)||0)+')';
       if(steps){const r=steps.getBoundingClientRect(),mid=innerHeight*0.6;const f=Math.min(1,Math.max(0,(mid-r.top)/r.height));steps.style.setProperty('--fill',f.toFixed(3));lis.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<mid))}
-      if(orb){const r=orb.getBoundingClientRect();const k=(r.top+r.height/2-innerHeight/2)/innerHeight;orb.style.transform='rotateX('+(k*10).toFixed(2)+'deg)'}
+      if(orb&&matchMedia('(hover:hover)').matches){const r=orb.getBoundingClientRect();const k=(r.top+r.height/2-innerHeight/2)/innerHeight;orb.style.transform='rotateX('+(k*10).toFixed(2)+'deg)'}
     };
     addEventListener('scroll',onScroll,{passive:true});onScroll();
     // 3D tilt on pointer
